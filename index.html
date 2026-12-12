@@ -1,44 +1,899 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <title>My SCST1133 E-Portfolio | Botanical Data Engineering</title>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Plus Jakarta Sans (Clean UI), JetBrains Mono (Field Stamps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            olive: {
+              deep: '#333F2B',
+              mid: '#556648',
+              soft: '#738564',
+            },
+            sage: {
+              pastel: '#DCE5CE',
+              tint: '#EBF0E2',
+              mist: '#F3F6EE',
+            },
+            paper: {
+              desk: '#F5F4ED',
+              sheet: '#FCFBF7',
+              edge: '#D9DFCE',
+            },
+            ink: {
+              primary: '#262E20',
+              muted: '#596351',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle Botanical Desk Background */
+    body {
+      background-color: #F5F4ED;
+      background-image:
+        radial-gradient(#C8D2B8 1.15px, transparent 1.15px),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2399A889' stroke-width='1.1' stroke-opacity='0.22'%3E%3Cpath d='M25 92 C35 72, 52 58, 74 46'/%3E%3Cpath d='M42 74 C36 63, 41 53, 50 54 C52 63, 47 71, 42 74 Z'/%3E%3Cpath d='M55 62 C64 64, 71 58, 68 50 C60 49, 55 55, 55 62 Z'/%3E%3Cpath d='M65 51 C61 42, 66 34, 73 36 C74 43, 70 49, 65 51 Z'/%3E%3Ccircle cx='92' cy='26' r='2.5'/%3E%3Cpath d='M92 19 V22 M92 30 V33 M85 26 H88 M96 26 H99'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 24px 24px, 140px 140px;
+      color: #262E20;
+    }
+
+    /* Translucent Olive Washi Tape Strip */
+    .washi-tape {
+      background: linear-gradient(135deg, rgba(169, 187, 149, 0.72) 0%, rgba(198, 212, 181, 0.78) 100%);
+      box-shadow: 0 2px 5px rgba(51, 63, 43, 0.08);
+      backdrop-filter: blur(2px);
+      border-left: 1px dashed rgba(255, 255, 255, 0.55);
+      border-right: 1px dashed rgba(255, 255, 255, 0.55);
+    }
+
+    /* Polaroid Stack Shuffle Physics */
+    .polaroid-card {
+      position: absolute;
+      inset: 0;
+      transition:
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s ease,
+        box-shadow 0.42s ease;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    .polaroid-card.swapping-out {
+      transform: translate(54px, -18px) rotate(11deg) scale(0.95) !important;
+      opacity: 0.15;
+    }
+
+    /* Folder Tab Styling */
+    .folder-tab {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid #D9DFCE;
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+    }
+    .folder-tab.active {
+      background-color: #FCFBF7;
+      color: #333F2B;
+      transform: translateY(1px);
+      box-shadow: 0 -3px 10px rgba(51, 63, 43, 0.04);
+      z-index: 20;
+    }
+    .folder-tab:not(.active) {
+      background-color: #EBF0E2;
+      color: #596351;
+    }
+    .folder-tab:not(.active):hover {
+      background-color: #DCE5CE;
+      color: #333F2B;
+      transform: translateY(-2px);
+    }
+
+    /* Lined Notebook Paper Effect for Reflection */
+    .notebook-lines {
+      background-color: #FCFBF7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        #E4E9DC 32px
+      );
+      line-height: 32px;
+    }
+
+    /* Hide scrollbar for horizontal folder tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
+<body class="antialiased selection:bg-sage-pastel selection:text-olive-deep pb-20">
+
+  <!-- TOP STATUS HEADER BAR -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink-muted">
+    <div class="inline-flex items-center gap-2 bg-paper-sheet/90 border border-paper-edge px-3 py-1 rounded-full shadow-xs">
+      <span class="w-2 h-2 rounded-full bg-olive-mid animate-pulse"></span>
+      <span>Open for Data Engineering Opportunities</span>
+    </div>
+    <div class="text-olive-mid font-medium tracking-tight">
+      Your Name • SCST1133 Digital Portfolio
+    </div>
+  </div>
+
+  <!-- MAIN BINDER WRAPPER -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- SCRAPBOOK FOLDER TABS (01 TO 05) -->
+    <nav aria-label="Portfolio Folder Tabs" class="flex items-end gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar px-2 sm:px-4 pt-1 relative z-10">
+      <a href="#about" data-tab="about" class="folder-tab active shrink-0 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+        <span class="font-mono text-[11px] opacity-75">01.</span> Profile
+      </a>
+      <a href="#work" data-tab="work" class="folder-tab shrink-0 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+        <span class="font-mono text-[11px] opacity-75">02.</span> Selected Work
+      </a>
+      <a href="#education" data-tab="education" class="folder-tab shrink-0 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+        <span class="font-mono text-[11px] opacity-75">03.</span> Education
+      </a>
+      <a href="#reflection" data-tab="reflection" class="folder-tab shrink-0 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+        <span class="font-mono text-[11px] opacity-75">04.</span> Reflection
+      </a>
+      <a href="#contact" data-tab="contact" class="folder-tab shrink-0 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+        <span class="font-mono text-[11px] opacity-75">05.</span> CV &amp; Contact
+      </a>
     </nav>
-  </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
-    </section>
+    <!-- MAIN STATIONERY SHEET -->
+    <main class="bg-paper-sheet border border-paper-edge rounded-2xl sm:rounded-3xl shadow-[0_14px_40px_-15px_rgba(51,63,43,0.12)] relative overflow-hidden">
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
-    </section>
+      <!-- Corner Botanical Watermark -->
+      <svg class="w-40 h-40 text-sage-pastel/70 pointer-events-none absolute -top-6 -right-6 rotate-12" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M18 102 C35 72, 62 48, 98 24" />
+        <path d="M40 80 C30 66, 38 50, 52 53 C55 66, 48 76, 40 80 Z" fill="currentColor" fill-opacity="0.25"/>
+        <path d="M58 64 C72 68, 84 58, 79 44 C66 42, 58 52, 58 64 Z" fill="currentColor" fill-opacity="0.25"/>
+        <path d="M74 47 C68 34, 76 22, 88 26 C90 36, 82 44, 74 47 Z" fill="currentColor" fill-opacity="0.25"/>
+      </svg>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
-    </section>
-  </main>
+      <!-- ========================================================= -->
+      <!-- SECTION 01: HERO & PROFILE (PHOTO STACK ON TOP + BIO)     -->
+      <!-- ========================================================= -->
+      <section id="about" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
+        <div class="flex flex-col items-center gap-8 sm:gap-10 max-w-3xl mx-auto">
 
-  <footer><p>© 2026 Your Name</p></footer>
+          <!-- TOP: Interactive Polaroid Photo Stack -->
+          <div class="w-full flex flex-col items-center">
+
+            <!-- Clickable Stacked Deck Container -->
+            <div
+              id="photoStackDeck"
+              onclick="cyclePhotoStack()"
+              role="button"
+              tabindex="0"
+              aria-label="Click to flip through stacked photos"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cyclePhotoStack();}"
+              class="group relative w-full max-w-[285px] h-[358px] cursor-pointer focus:outline-none"
+              title="Click to swap to the next photo in the stack"
+            >
+              <!-- Polaroid cards are dynamically rendered & shuffled by JS -->
+            </div>
+
+            <!-- Interactive Stack Controls (Counter + Multi-Photo Upload + Reset) -->
+            <div class="mt-5 flex items-center justify-between gap-2 w-full max-w-[285px] px-1">
+              <button
+                type="button"
+                onclick="cyclePhotoStack()"
+                class="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive-deep bg-sage-tint border border-sage-pastel px-2.5 py-1 rounded-full hover:bg-sage-pastel transition-colors"
+              >
+                <span>↻</span>
+                <span id="stackCounterLabel">1 / 3</span>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="document.getElementById('multiPhotoUploadInput').click()"
+                  class="font-mono text-[11px] text-olive-mid hover:text-olive-deep underline underline-offset-2"
+                >
+                  + Add Photos
+                </button>
+                <button
+                  type="button"
+                  id="resetStackBtn"
+                  onclick="resetPhotoStack()"
+                  class="hidden font-mono text-[11px] text-ink-muted hover:text-olive-deep underline underline-offset-2"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <input
+              type="file"
+              id="multiPhotoUploadInput"
+              accept="image/*"
+              multiple
+              class="hidden"
+              onchange="handleMultiPhotoUpload(event)"
+            >
+
+            <!-- Cohort Stamp & Quick Social Pills Below Stack -->
+            <div class="mt-4 flex flex-col items-center gap-2.5 w-full max-w-md">
+              <span class="font-mono text-[11px] tracking-wider uppercase text-olive-mid bg-sage-mist border border-paper-edge px-3 py-1 rounded-full">
+                Year 1 / Cohort • UTM
+              </span>
+
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-olive-deep text-paper-sheet text-xs font-medium hover:bg-olive-mid transition-colors shadow-xs">
+                  GitHub ↗
+                </a>
+                <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage-tint text-olive-deep border border-sage-pastel text-xs font-medium hover:bg-sage-pastel transition-colors">
+                  LinkedIn ↗
+                </a>
+                <a href="https://www.tiktok.com/@yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage-mist text-olive-deep border border-sage-pastel text-xs font-medium hover:bg-sage-pastel transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                  </svg>
+                  TikTok ↗
+                </a>
+                <a href="https://www.instagram.com/yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage-mist text-olive-deep border border-sage-pastel text-xs font-medium hover:bg-sage-pastel transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  Instagram ↗
+                </a>
+                <a href="https://www.threads.net/@yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage-mist text-olive-deep border border-sage-pastel text-xs font-medium hover:bg-sage-pastel transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12a7 7 0 1 0-7 7c3.87 0 6.5-2.1 6.5-5.2 0-2.5-1.7-4.1-4.2-4.1-2.2 0-3.8 1.4-3.8 3.3 0 1.7 1.2 2.9 2.8 2.9 1.5 0 2.5-.9 2.7-2.2l.4-3.7"/>
+                  </svg>
+                  Threads ↗
+                </a>
+                <a href="mailto:your.email@graduate.utm.my" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-paper-sheet text-olive-deep border border-paper-edge text-xs font-medium hover:bg-sage-mist transition-colors">
+                  Email
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM: Centered Name, Subtitle, Bio & Core Skills -->
+          <div class="w-full text-center space-y-5">
+
+            <!-- Stacked Course & Programme Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-sage-tint border border-sage-pastel text-olive-deep text-xs font-semibold">
+                Bachelor of Computer Science (Data Engineering)
+              </span>
+              <span class="px-3 py-1 rounded-full bg-paper-desk border border-paper-edge text-olive-mid font-mono text-[11px]">
+                SCST1133 • Data Engineering Ecosystem
+              </span>
+            </div>
+
+            <!-- Name & Headline -->
+            <div>
+              <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-olive-deep leading-[1.12]">
+                Hi, I’m <span class="italic text-olive-mid">Your Name</span>
+              </h1>
+              <p class="mt-2 font-mono text-xs sm:text-[13px] uppercase tracking-wider text-olive-mid font-semibold">
+                Aspiring Data Engineer • Faculty of Computing, UTM
+              </p>
+            </div>
+
+            <!-- Two-Paragraph Professional Introduction -->
+            <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-ink-muted max-w-2xl mx-auto">
+              <p>
+                Hello! I am <strong class="font-semibold text-ink-primary">Your Name</strong>, a first-year Computer Science (Data Engineering) undergraduate at Universiti Teknologi Malaysia (UTM) building hands-on foundations in <strong class="font-semibold text-ink-primary">Python, C++, SQL, spreadsheets, and GitHub</strong> while exploring how raw datasets transform into clear, reliable insights.
+              </p>
+              <p>
+                I am passionate about strengthening my skills in data pipelines, human-centered system design, and data quality through practical academic projects, industrial exposure, and collaborative problem-solving.
+              </p>
+            </div>
+
+            <!-- Core Skills & Tools Tag Cluster -->
+            <div class="pt-1">
+              <p class="font-mono text-[11px] uppercase tracking-widest text-olive-mid mb-2.5 flex items-center justify-center gap-1.5">
+                <span>✦</span> Core Skills &amp; Ecosystem Tools
+              </p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-sage-mist border border-sage-pastel text-olive-deep text-xs font-medium">Python &amp; C++</span>
+                <span class="px-3 py-1 rounded-lg bg-sage-mist border border-sage-pastel text-olive-deep text-xs font-medium">SQL &amp; Relational Data</span>
+                <span class="px-3 py-1 rounded-lg bg-sage-mist border border-sage-pastel text-olive-deep text-xs font-medium">ETL &amp; Data Pipelines</span>
+                <span class="px-3 py-1 rounded-lg bg-sage-mist border border-sage-pastel text-olive-deep text-xs font-medium">Figma Prototyping</span>
+                <span class="px-3 py-1 rounded-lg bg-sage-mist border border-sage-pastel text-olive-deep text-xs font-medium">Data Cleaning</span>
+                <span class="px-3 py-1 rounded-lg bg-sage-mist border border-sage-pastel text-olive-deep text-xs font-medium">Git &amp; GitHub</span>
+              </div>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <a href="#work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-olive-deep text-paper-sheet text-sm font-semibold hover:bg-olive-mid transition-all shadow-sm">
+                Explore Selected Work <span>→</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sage-tint text-olive-deep border border-sage-pastel text-sm font-semibold hover:bg-sage-pastel transition-all">
+                View CV &amp; Contact
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- ELEVATOR SPEECH SCRAPBOOK CLIPPING CARD                    -->
+        <!-- ========================================================= -->
+        <div id="pitch" class="mt-9 pt-7 border-t border-dashed border-paper-edge scroll-mt-10">
+          <div class="relative bg-sage-mist/90 border border-sage-pastel rounded-2xl p-5 sm:p-7 shadow-[0_6px_20px_-8px_rgba(51,63,43,0.1)]">
+
+            <!-- Decorative Corner Paperclip -->
+            <div class="hidden sm:flex items-center justify-center w-8 h-8 rounded-full bg-paper-sheet border border-paper-edge text-olive-mid shadow-xs absolute -top-3.5 left-6 rotate-[-12deg]" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </div>
+
+            <!-- Header Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-olive-deep text-paper-sheet font-mono text-[10px] uppercase tracking-widest">
+                  Elevator Pitch
+                </span>
+                <span id="pitchDurationBadge" class="font-mono text-[11px] text-olive-mid">
+                  • ~30 sec introduction
+                </span>
+              </div>
+
+              <!-- Quick Edit & Copy Controls -->
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="togglePitchEditBtn"
+                  onclick="togglePitchEditor()"
+                  class="px-2.5 py-1 rounded-lg bg-paper-sheet border border-paper-edge text-[11px] font-mono text-olive-deep hover:bg-sage-tint transition-colors"
+                >
+                  Quick Edit
+                </button>
+                <button
+                  type="button"
+                  id="copyPitchBtn"
+                  onclick="copyElevatorPitch()"
+                  class="px-2.5 py-1 rounded-lg bg-paper-sheet border border-paper-edge text-[11px] font-mono text-olive-deep hover:bg-sage-tint transition-colors"
+                >
+                  Copy Pitch
+                </button>
+              </div>
+            </div>
+
+            <!-- Display Mode: Elevator Speech Script -->
+            <blockquote id="pitchDisplayBox" class="relative pl-4 sm:pl-5 border-l-3 border-olive-mid">
+              <p id="elevatorPitchText" class="font-serif italic text-base sm:text-lg text-olive-deep leading-relaxed">
+                “Hi, I’m Your Name, a first-year Data Engineering undergraduate at Universiti Teknologi Malaysia. I love turning messy, real-world datasets into clean, dependable pipelines and intuitive visual tools that help communities and teams make smarter decisions. Through my SCST1133 coursework, I’ve combined Design Thinking and Figma prototyping with foundational Python and SQL skills—and I’m excited to keep building data solutions that create practical impact.”
+              </p>
+            </blockquote>
+
+            <!-- Edit Mode: Live Textarea -->
+            <div id="pitchEditBox" class="hidden space-y-2.5">
+              <label for="elevatorPitchInput" class="block font-mono text-[11px] text-olive-mid">
+                Write or paste your 30-second elevator speech below (70–90 words works best):
+              </label>
+              <textarea
+                id="elevatorPitchInput"
+                rows="4"
+                class="w-full rounded-xl bg-paper-sheet border border-olive-soft p-3.5 font-serif text-base text-olive-deep focus:outline-none focus:ring-2 focus:ring-olive-mid/30"
+              ></textarea>
+              <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
+                <span id="pitchWordCount">0 words</span>
+                <button
+                  type="button"
+                  onclick="saveElevatorPitch()"
+                  class="px-3.5 py-1.5 rounded-lg bg-olive-deep text-paper-sheet font-sans font-semibold text-xs hover:bg-olive-mid transition-colors"
+                >
+                  Save Pitch
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional Audio / Video Pitch Bar (Remove this div if you only want written text) -->
+            <div class="mt-4 pt-3.5 border-t border-dashed border-sage-pastel flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 text-xs text-ink-muted">
+                <span class="w-7 h-7 rounded-full bg-sage-pastel text-olive-deep flex items-center justify-center shrink-0">
+                  ▶
+                </span>
+                <div>
+                  <span class="font-semibold text-olive-deep">Optional Voice / Video Pitch:</span>
+                  <span class="text-ink-muted">Link your 30-second Loom, YouTube unlisted video, or audio intro here.</span>
+                </div>
+              </div>
+              <a
+                href="#pitch-media-link"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-paper-sheet border border-paper-edge text-xs font-semibold text-olive-deep hover:bg-sage-tint transition-colors"
+              >
+                Watch / Listen ↗
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 02: SELECTED WORK (WITH WASHI-TAPED ARTIFACT)     -->
+      <!-- ========================================================= -->
+      <section id="work" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-olive-mid">Artifact Archive • 02</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-olive-deep mt-1">Selected Work</h2>
+          </div>
+          <span class="font-mono text-xs text-ink-muted bg-sage-mist px-3 py-1 rounded-full border border-paper-edge">
+            SCST1133 Coursework Showcase
+          </span>
+        </div>
+
+        <!-- Featured Artifact Card -->
+        <article class="bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+          <!-- Left: Scrapbook Screenshot Frame -->
+          <div class="lg:col-span-6 relative">
+            <div class="washi-tape w-28 h-5 rounded-xs absolute -top-2.5 left-6 -rotate-2 z-10"></div>
+            <div class="bg-white p-3 rounded-xl border border-paper-edge shadow-sm">
+              <div class="aspect-video rounded-lg overflow-hidden bg-sage-tint border border-sage-pastel flex items-center justify-center relative">
+                <!-- REPLACE src="images/project-screenshot.png" WITH YOUR ACTUAL SCREENSHOT -->
+                <img
+                  src="images/project-screenshot.png"
+                  alt="Screenshot of my Figma prototype"
+                  onerror="this.style.display='none'; document.getElementById('figmaFallback').classList.remove('hidden');"
+                  class="w-full h-full object-cover"
+                />
+                <!-- Clean Pastel Placeholder if local image isn't added yet -->
+                <div id="figmaFallback" class="hidden p-6 text-center space-y-2">
+                  <div class="w-10 h-10 rounded-full bg-sage-pastel text-olive-deep mx-auto flex items-center justify-center font-serif italic text-lg">
+                    F
+                  </div>
+                  <p class="font-serif text-base text-olive-deep">Design Thinking &amp; Figma Prototype</p>
+                  <p class="font-mono text-[11px] text-ink-muted">Place your screenshot at: <code>images/project-screenshot.png</code></p>
+                </div>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-ink-muted px-1">
+                <span>fig_01_prototype.png</span>
+                <span>UI/UX • Empathy Map</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Artifact Explanation -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-sheet border border-paper-edge text-xs font-mono text-olive-mid">
+              <span>Artifact #01</span>
+              <span>•</span>
+              <span>Design Thinking</span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-olive-deep">
+              Design Thinking and Figma
+            </h3>
+
+            <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+              Explain the artifact and your contribution here. Describe the user problem your group identified during the empathy and define phases, how you translated user pain points into wireframes, and your specific role in designing interactive flows in Figma.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Empathy Mapping</span>
+              <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Wireframing</span>
+              <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Interactive Prototyping</span>
+            </div>
+          </div>
+
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 03: EDUCATION (ACADEMIC TIMELINE CARDS)           -->
+      <!-- ========================================================= -->
+      <section id="education" class="p-6 sm:p-10 lg:p-12 bg-paper-desk/50 border-b border-dashed border-paper-edge scroll-mt-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-olive-mid">Academic Record • 03</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-olive-deep mt-1">Education</h2>
+          </div>
+          <span class="font-mono text-xs text-ink-muted bg-paper-sheet px-3 py-1 rounded-full border border-paper-edge">
+            Academic Timeline
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Primary University Card -->
+          <div class="relative bg-paper-sheet border border-paper-edge rounded-2xl p-6 shadow-xs">
+            <div class="washi-tape w-20 h-4 rounded-xs absolute -top-2 right-6 rotate-1"></div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-pastel text-olive-deep font-mono text-[10px] uppercase tracking-wider font-semibold">
+                Current Degree
+              </span>
+              <span class="font-mono text-xs text-olive-mid">2025 – Present</span>
+            </div>
+
+            <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep">
+              Universiti Teknologi Malaysia (UTM)
+            </h3>
+            <p class="text-sm font-semibold text-olive-mid mt-0.5">
+              Bachelor of Computer Science (Data Engineering) with Honours
+            </p>
+            <p class="text-xs font-mono text-ink-muted mt-1">
+              Faculty of Computing • Johor Bahru, Malaysia
+            </p>
+
+            <p class="text-sm text-ink-muted mt-3.5 leading-relaxed">
+              Building core foundations in data engineering ecosystems, programming techniques, discrete structures, and system design through collaborative coursework and industry seminars.
+            </p>
+
+            <div class="mt-4 pt-3.5 border-t border-dashed border-paper-edge flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-mist border border-sage-pastel text-[11px] text-olive-deep">SCST1133 Data Engineering Ecosystem</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-mist border border-sage-pastel text-[11px] text-olive-deep">Programming Technique I</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-mist border border-sage-pastel text-[11px] text-olive-deep">Discrete Structure</span>
+            </div>
+          </div>
+
+          <!-- Pre-University / Foundation Card -->
+          <div class="relative bg-paper-sheet border border-paper-edge rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-tint border border-sage-pastel text-olive-deep font-mono text-[10px] uppercase tracking-wider font-semibold">
+                Pre-University
+              </span>
+              <span class="font-mono text-xs text-olive-mid">2024 – 2025</span>
+            </div>
+
+            <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep">
+              Foundation / Matriculation College
+            </h3>
+            <p class="text-sm font-semibold text-olive-mid mt-0.5">
+              Physical Science / Computer Science Stream
+            </p>
+            <p class="text-xs font-mono text-ink-muted mt-1">
+              Replace with your pre-university institution &amp; location
+            </p>
+
+            <p class="text-sm text-ink-muted mt-3.5 leading-relaxed">
+              Strengthened analytical problem-solving across mathematics, computing fundamentals, and scientific inquiry prior to entering UTM’s Data Engineering programme.
+            </p>
+
+            <div class="mt-4 pt-3.5 border-t border-dashed border-paper-edge flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-mist border border-sage-pastel text-[11px] text-olive-deep">Mathematics</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-mist border border-sage-pastel text-[11px] text-olive-deep">Computer Science</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-sage-mist border border-sage-pastel text-[11px] text-olive-deep">Analytical Thinking</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 04: COURSE REFLECTION (LINED NOTEBOOK SHEET)      -->
+      <!-- ========================================================= -->
+      <section id="reflection" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
+        <div class="mb-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-olive-mid">Journal Entry • 04</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-olive-deep mt-1">Course Reflection</h2>
+        </div>
+
+        <!-- Lined Notebook Container -->
+        <div class="relative rounded-2xl border border-paper-edge overflow-hidden shadow-xs">
+          <!-- Notebook Top Binding Strip -->
+          <div class="bg-sage-tint border-b border-paper-edge px-6 py-2.5 flex items-center justify-between text-xs font-mono text-olive-mid">
+            <span>SCST1133 • Data Engineering Ecosystem</span>
+            <span>Reflection Log</span>
+          </div>
+
+          <!-- Lined Paper Body with Olive Margin Line -->
+          <div class="notebook-lines p-6 sm:p-8 sm:pl-14 relative">
+            <div class="hidden sm:block absolute top-0 bottom-0 left-10 w-[1.5px] bg-sage-pastel"></div>
+
+            <p class="font-serif text-lg sm:text-xl text-ink-primary">
+              Explain what you learned and what you would improve. Through SCST1133, I gained a clearer picture of how data engineering connects raw data collection, storage architectures, and human-centered problem solving. Working through Design Thinking taught me to validate user needs before jumping into technical implementation. Moving forward, I aim to deepen my hands-on SQL and Python data-cleaning workflows and document my experiments more systematically on GitHub.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 05: CV & CONTACT FOOTER                           -->
+      <!-- ========================================================= -->
+      <footer id="contact" class="p-6 sm:p-10 bg-sage-mist/60 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 scroll-mt-10">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-olive-mid">05 • CV &amp; Contact</span>
+          <p class="font-serif text-xl text-olive-deep mt-0.5">Let’s connect &amp; collaborate.</p>
+          <p class="text-xs font-mono text-ink-muted mt-1">© 2026 Your Name • Built for SCST1133 Data Engineering Ecosystem</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://www.tiktok.com/@yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-paper-sheet border border-paper-edge text-olive-deep text-xs font-semibold hover:bg-sage-tint transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            TikTok
+          </a>
+          <a href="https://www.instagram.com/yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-paper-sheet border border-paper-edge text-olive-deep text-xs font-semibold hover:bg-sage-tint transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Instagram
+          </a>
+          <a href="https://www.threads.net/@yourusername" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-paper-sheet border border-paper-edge text-olive-deep text-xs font-semibold hover:bg-sage-tint transition-colors">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12a7 7 0 1 0-7 7c3.87 0 6.5-2.1 6.5-5.2 0-2.5-1.7-4.1-4.2-4.1-2.2 0-3.8 1.4-3.8 3.3 0 1.7 1.2 2.9 2.8 2.9 1.5 0 2.5-.9 2.7-2.2l.4-3.7"/>
+            </svg>
+            Threads
+          </a>
+          <a href="mailto:your.email@graduate.utm.my" class="px-4 py-2 rounded-xl bg-olive-deep text-paper-sheet text-xs font-semibold hover:bg-olive-mid transition-colors">
+            Send Email
+          </a>
+          <a href="#about" class="px-4 py-2 rounded-xl bg-paper-sheet border border-paper-edge text-olive-deep text-xs font-semibold hover:bg-sage-tint transition-colors">
+            Back to Top ↑
+          </a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS: Polaroid Photo Stack, Elevator Pitch Editor & Active Folder Tab Highlight -->
+  <script>
+    // =========================================================
+    // 1. INTERACTIVE POLAROID PHOTO STACK (CLICK TO SWAP)
+    // =========================================================
+    // Replace these 3 objects with your own image files (e.g. 'images/photo1.jpg') and captions!
+    const defaultPhotoDeck = [
+      {
+        src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80',
+        caption: 'Your Name • Field Note #01',
+        tag: 'portrait'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80',
+        caption: 'SCST1133 • Design Sprint',
+        tag: 'teamwork'
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80',
+        caption: 'Data Lab • UTM Campus',
+        tag: 'coding'
+      }
+    ];
+
+    let photoDeck = [...defaultPhotoDeck];
+    let isAnimatingStack = false;
+
+    const stackRestingPoses = [
+      { rotate: -1.5, x: 0,  y: 0,  scale: 1 },
+      { rotate: 3.5,  x: 10, y: 6,  scale: 0.97 },
+      { rotate: -4.2, x: -9, y: 11, scale: 0.94 }
+    ];
+
+    function renderPhotoStack() {
+      const deckEl = document.getElementById('photoStackDeck');
+      const counterEl = document.getElementById('stackCounterLabel');
+      if (!deckEl) return;
+
+      deckEl.innerHTML = '';
+
+      // Render up to 3 visible stacked cards from back to front
+      const visibleCount = Math.min(photoDeck.length, 3);
+      for (let i = visibleCount - 1; i >= 0; i--) {
+        const item = photoDeck[i];
+        const pose = stackRestingPoses[i] || stackRestingPoses[2];
+
+        const card = document.createElement('div');
+        card.className = 'polaroid-card bg-white p-3.5 pb-4 rounded-2xl border border-paper-edge shadow-[0_10px_24px_-8px_rgba(51,63,43,0.16)]';
+        card.style.zIndex = String(30 - i);
+        card.style.transform = `translate(${pose.x}px, ${pose.y}px) rotate(${pose.rotate}deg) scale(${pose.scale})`;
+
+        if (i === 0) {
+          card.dataset.frontCard = 'true';
+        }
+
+        card.innerHTML = `
+          <div class="washi-tape w-24 h-6 rounded-xs absolute -top-3 left-1/2 -translate-x-1/2 -rotate-2 z-10 flex items-center justify-center">
+            <span class="font-mono text-[9px] uppercase tracking-widest text-olive-deep/85">${item.tag}</span>
+          </div>
+          <div class="relative w-full aspect-[4/4.2] rounded-t-[105px] rounded-b-xl overflow-hidden bg-sage-tint border border-sage-pastel">
+            <img
+              src="${item.src}"
+              alt="${item.caption}"
+              onerror="this.onerror=null;this.src='https://placehold.co/500x520/EBF0E2/333F2B?text=Photo+Note';"
+              class="w-full h-full object-cover object-center pointer-events-none"
+            />
+            ${i === 0 && photoDeck.length > 1 ? `
+              <div class="absolute bottom-2.5 right-2.5 bg-paper-sheet/90 backdrop-blur-xs border border-paper-edge text-olive-deep font-mono text-[10px] px-2.5 py-1 rounded-full shadow-xs opacity-90 group-hover:opacity-100 transition-opacity">
+                Click to swap ↻
+              </div>
+            ` : ''}
+          </div>
+          <div class="mt-3 flex items-center justify-between px-1">
+            <span class="font-serif italic text-sm text-olive-deep truncate">${item.caption}</span>
+            <span class="font-mono text-[10px] text-olive-mid shrink-0 ml-2">${item.activeIndex} / ${photoDeck.length}</span>
+          </div>
+        `;
+
+        deckEl.appendChild(card);
+      }
+
+      if (counterEl && photoDeck[0]) {
+        counterEl.textContent = `${photoDeck[0].activeIndex} / ${photoDeck.length}`;
+      }
+    }
+
+    function assignDeckIndices() {
+      photoDeck = photoDeck.map((item, idx) => ({
+        ...item,
+        activeIndex: idx + 1
+      }));
+    }
+
+    function cyclePhotoStack() {
+      if (isAnimatingStack || photoDeck.length <= 1) return;
+      isAnimatingStack = true;
+
+      const frontCard = document.querySelector('#photoStackDeck [data-front-card="true"]');
+      if (frontCard) {
+        frontCard.classList.add('swapping-out');
+      }
+
+      setTimeout(() => {
+        const first = photoDeck.shift();
+        photoDeck.push(first);
+        renderPhotoStack();
+        isAnimatingStack = false;
+      }, 280);
+    }
+
+    function handleMultiPhotoUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const readers = files.map((file, idx) => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve({
+          src: e.target.result,
+          caption: file.name.replace(/\.[^/.]+$/, '').slice(0, 24) || `Photo #${idx + 1}`,
+          tag: `photo #0${idx + 1}`
+        });
+        reader.readAsDataURL(file);
+      }));
+
+      Promise.all(readers).then((uploadedCards) => {
+        photoDeck = uploadedCards;
+        assignDeckIndices();
+        renderPhotoStack();
+        document.getElementById('resetStackBtn').classList.remove('hidden');
+      });
+    }
+
+    function resetPhotoStack() {
+      photoDeck = [...defaultPhotoDeck];
+      assignDeckIndices();
+      renderPhotoStack();
+      document.getElementById('resetStackBtn').classList.add('hidden');
+      document.getElementById('multiPhotoUploadInput').value = '';
+    }
+
+    // Initialize stack on load
+    assignDeckIndices();
+    renderPhotoStack();
+
+    // =========================================================
+    // 2. ELEVATOR PITCH QUICK EDIT & COPY
+    // =========================================================
+    function togglePitchEditor() {
+      const displayBox = document.getElementById('pitchDisplayBox');
+      const editBox = document.getElementById('pitchEditBox');
+      const input = document.getElementById('elevatorPitchInput');
+      const textEl = document.getElementById('elevatorPitchText');
+      const btn = document.getElementById('togglePitchEditBtn');
+
+      const isEditing = !editBox.classList.contains('hidden');
+      if (!isEditing) {
+        input.value = textEl.textContent.trim().replace(/^“|”$/g, '');
+        updatePitchWordCount();
+        displayBox.classList.add('hidden');
+        editBox.classList.remove('hidden');
+        btn.textContent = 'Cancel';
+        input.focus();
+      } else {
+        editBox.classList.add('hidden');
+        displayBox.classList.remove('hidden');
+        btn.textContent = 'Quick Edit';
+      }
+    }
+
+    function updatePitchWordCount() {
+      const input = document.getElementById('elevatorPitchInput');
+      const words = input.value.trim().split(/\s+/).filter(Boolean).length;
+      const estSeconds = Math.max(5, Math.round((words / 145) * 60));
+      document.getElementById('pitchWordCount').textContent = `${words} words (~${estSeconds}s read)`;
+    }
+
+    document.getElementById('elevatorPitchInput').addEventListener('input', updatePitchWordCount);
+
+    function saveElevatorPitch() {
+      const input = document.getElementById('elevatorPitchInput');
+      const textEl = document.getElementById('elevatorPitchText');
+      const durationBadge = document.getElementById('pitchDurationBadge');
+      const cleaned = input.value.trim().replace(/^“|”$/g, '');
+      if (cleaned) {
+        textEl.textContent = `“${cleaned}”`;
+        const words = cleaned.split(/\s+/).filter(Boolean).length;
+        const estSeconds = Math.max(5, Math.round((words / 145) * 60));
+        durationBadge.textContent = `• ~${estSeconds} sec introduction`;
+      }
+      togglePitchEditor();
+    }
+
+    function copyElevatorPitch() {
+      const text = document.getElementById('elevatorPitchText').textContent.trim();
+      const btn = document.getElementById('copyPitchBtn');
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Pitch'; }, 1800);
+      } catch (err) {
+        btn.textContent = 'Select & Copy';
+        setTimeout(() => { btn.textContent = 'Copy Pitch'; }, 1800);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // =========================================================
+    // 3. HIGHLIGHT ACTIVE FOLDER TAB ON SCROLL / CLICK (01 - 05)
+    // =========================================================
+    const tabs = document.querySelectorAll('.folder-tab');
+    const sections = ['about', 'work', 'education', 'reflection', 'contact'].map(id => document.getElementById(id));
+
+    function setActiveTab(id) {
+      tabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === id);
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => setActiveTab(tab.dataset.tab));
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 180;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        if (sections[i] && sections[i].offsetTop <= scrollPos) {
+          setActiveTab(sections[i].id);
+          break;
+        }
+      }
+    }, { passive: true });
+  </script>
 </body>
 </html>
