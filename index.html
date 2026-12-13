@@ -440,7 +440,10 @@
       <!-- ========================================================= -->
       <!-- SECTION 02: SELECTED WORK (WITH WASHI-TAPED ARTIFACT)     -->
       <!-- ========================================================= -->
-    <section id="work" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
+   <!-- ========================================================= -->
+      <!-- SECTION 02: SELECTED WORK (POSTER, GITHUB, LINKEDIN & PDF)-->
+      <!-- ========================================================= -->
+      <section id="work" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-olive-mid">Artifact Archive • 02</span>
@@ -454,99 +457,226 @@
         <div class="space-y-6">
 
           <!-- ========================================================= -->
-          <!-- ARTIFACT #01: INDUSTRY TALK (CREATIVE & CRITICAL THINKING) -->
+          <!-- ARTIFACT #01: INDUSTRY TALK (POSTER + GITHUB + PDF + LI)  -->
           <!-- ========================================================= -->
-          <article class="bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <article class="bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-            <!-- Left: Scrapbook GitHub Preview Frame -->
-            <div class="lg:col-span-6 relative">
-              <div class="washi-tape w-28 h-5 rounded-xs absolute -top-2.5 left-6 -rotate-2 z-10"></div>
-              <div class="bg-white p-3 rounded-xl border border-paper-edge shadow-sm">
-                <div class="aspect-video rounded-lg overflow-hidden bg-sage-tint border border-sage-pastel flex items-center justify-center relative">
-                  <!-- OPTIONAL: Save a screenshot of your GitHub repo at images/industry-talk.png -->
+            <!-- Left Column: Switchable Event Poster & GitHub Repo Scrapbook Frame -->
+            <div class="lg:col-span-5 relative">
+              <div class="washi-tape w-28 h-5 rounded-xs absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-2 z-10"></div>
+
+              <div class="bg-white p-3.5 rounded-xl border border-paper-edge shadow-sm">
+                <!-- Media Switcher Pills (Event Poster vs GitHub Repo) -->
+                <div class="flex items-center justify-between gap-1.5 mb-2.5 bg-sage-mist p-1 rounded-lg border border-paper-edge">
+                  <button
+                    type="button"
+                    id="tabPosterBtn"
+                    onclick="switchArtifact01Media('poster')"
+                    class="flex-1 py-1 px-2 rounded-md bg-olive-deep text-paper-sheet font-mono text-[11px] font-medium transition-colors"
+                  >
+                    Event Poster
+                  </button>
+                  <button
+                    type="button"
+                    id="tabRepoBtn"
+                    onclick="switchArtifact01Media('repo')"
+                    class="flex-1 py-1 px-2 rounded-md text-olive-mid hover:text-olive-deep font-mono text-[11px] font-medium transition-colors"
+                  >
+                    GitHub Repo
+                  </button>
+                </div>
+
+                <!-- VIEW A: Official Industry Talk Event Poster -->
+                <div id="artifact01PosterView" class="aspect-[4/4.6] rounded-lg overflow-hidden bg-[#0A2538] border border-sage-pastel relative">
+                  <!-- SAVE YOUR POSTER IMAGE AS images/industry-talk-poster.jpg -->
                   <img
-                    src="images/industry-talk.png"
-                    alt="Screenshot of Industry Talk Creative Thinking GitHub Repository"
-                    onerror="this.style.display='none'; document.getElementById('industryTalkFallback').classList.remove('hidden');"
-                    class="w-full h-full object-cover"
+                    src="images/industry-talk-poster.jpg"
+                    alt="Industry Talk: Creative Thinking by Dr Zahari Othman Poster"
+                    onerror="this.style.display='none'; document.getElementById('posterArtFallback').classList.remove('hidden');"
+                    class="w-full h-full object-cover object-top"
                   />
-                  <!-- Styled GitHub Repository Card Fallback (Shows automatically if no screenshot is uploaded yet) -->
-                  <div id="industryTalkFallback" class="hidden w-full h-full p-5 flex flex-col justify-between bg-paper-sheet text-left">
-                    <div class="flex items-center justify-between gap-2 border-b border-paper-edge pb-2.5">
-                      <span class="font-mono text-xs font-semibold text-olive-deep truncate">
-                        amir-mujahid / industry-talk-creative-thinking
+
+                  <!-- Built-in Stylized Poster Graphic Fallback (Shows automatically until images/industry-talk-poster.jpg is added) -->
+                  <div id="posterArtFallback" class="hidden w-full h-full p-5 flex flex-col justify-between text-left bg-gradient-to-br from-[#081F30] via-[#0E354D] to-[#134A63] text-white relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full border-2 border-[#C8A44D]/35 pointer-events-none"></div>
+                    <div class="space-y-1.5 z-10">
+                      <span class="inline-block font-mono text-[10px] uppercase tracking-widest text-[#E4BE5B] font-semibold">
+                        Industry Talk
                       </span>
-                      <span class="px-2 py-0.5 rounded-full bg-sage-tint border border-sage-pastel font-mono text-[10px] text-olive-mid shrink-0">
-                        Public Repo
-                      </span>
+                      <h4 class="font-sans text-3xl font-extrabold leading-none tracking-tight text-white">
+                        Creative<br>Thinking
+                      </h4>
+                      <div class="w-16 h-0.5 bg-[#E4BE5B] mt-2"></div>
                     </div>
-                    <div class="my-auto py-2 space-y-1.5 font-mono text-[11px] text-ink-muted">
-                      <div class="flex items-center justify-between bg-sage-mist/70 px-2.5 py-1 rounded-md">
-                        <span>📁 documentation/</span>
-                        <span class="text-[10px]">member-contributions.md</span>
+
+                    <div class="my-auto bg-white/10 backdrop-blur-xs border-l-2 border-[#E4BE5B] px-3.5 py-2.5 rounded-r-lg space-y-1.5 font-mono text-xs z-10">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[#E4BE5B]">📅</span>
+                        <span class="font-semibold">3/11/2026</span>
                       </div>
-                      <div class="flex items-center justify-between bg-sage-mist/70 px-2.5 py-1 rounded-md border border-sage-pastel">
-                        <span class="font-semibold text-olive-deep">📄 report/individual-reflections.md</span>
-                        <span class="text-[10px] text-olive-mid">Member 4 - Siti</span>
-                      </div>
-                      <div class="flex items-center justify-between bg-sage-mist/70 px-2.5 py-1 rounded-md">
-                        <span>📁 video-lifecycle/</span>
-                        <span class="text-[10px]">S03-G7.pdf</span>
+                      <div class="flex items-center gap-2">
+                        <span class="text-[#E4BE5B]">🕙</span>
+                        <span class="font-semibold">10 am to 6 pm</span>
                       </div>
                     </div>
-                    <div class="text-[10px] font-mono text-olive-mid flex items-center justify-between pt-1 border-t border-dashed border-paper-edge">
-                      <span>Branch: main</span>
-                      <span>68 Commits • Group S03-G7</span>
+
+                    <div class="z-10 pt-2 border-t border-white/15">
+                      <p class="text-xs font-bold text-white flex items-center gap-1.5">
+                        <span class="text-[#E4BE5B]">▶</span> by Dr Zahari Othman
+                      </p>
+                      <p class="text-[11px] text-slate-200 leading-snug mt-0.5">
+                        Director, Center For Teaching Thinking &amp; Innovation (CenT-TI)
+                      </p>
                     </div>
                   </div>
                 </div>
+
+                <!-- VIEW B: GitHub Repository File Tree -->
+                <div id="artifact01RepoView" class="hidden aspect-[4/4.6] rounded-lg overflow-hidden bg-paper-sheet border border-sage-pastel p-4 flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between gap-2 border-b border-paper-edge pb-2.5">
+                    <span class="font-mono text-[11px] font-semibold text-olive-deep truncate">
+                      amir-mujahid / industry-talk-creative-thinking
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-sage-tint border border-sage-pastel font-mono text-[9px] text-olive-mid shrink-0">
+                      Public
+                    </span>
+                  </div>
+
+                  <div class="my-auto py-2 space-y-2 font-mono text-[11px] text-ink-muted">
+                    <div class="flex items-center justify-between bg-sage-mist/80 px-2.5 py-1.5 rounded-md">
+                      <span>📁 documentation/</span>
+                      <span class="text-[10px]">member-contributions.md</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-sage-mist/80 px-2.5 py-1.5 rounded-md border border-sage-pastel">
+                      <span class="font-semibold text-olive-deep">📄 report/S03-G7.pdf</span>
+                      <span class="text-[10px] text-olive-mid">Group Report</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-sage-mist/80 px-2.5 py-1.5 rounded-md border border-sage-pastel">
+                      <span class="font-semibold text-olive-deep">📄 individual-reflections.md</span>
+                      <span class="text-[10px] text-olive-mid">Member 4</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-sage-mist/80 px-2.5 py-1.5 rounded-md">
+                      <span>📁 video-lifecycle/</span>
+                      <span class="text-[10px]">Formula 1 workspace</span>
+                    </div>
+                  </div>
+
+                  <div class="text-[10px] font-mono text-olive-mid flex items-center justify-between pt-2 border-t border-dashed border-paper-edge">
+                    <span>Branch: main</span>
+                    <span>68 Commits • S03-G7</span>
+                  </div>
+                </div>
+
                 <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-ink-muted px-1">
-                  <span>report/individual-reflections.md</span>
-                  <span>GitHub • Group S03-G7</span>
+                  <span>CenT-TI • Dr Zahari Othman</span>
+                  <span>3 Nov 2026</span>
                 </div>
               </div>
             </div>
 
-            <!-- Right: Artifact Explanation & Member 4 Contribution -->
-            <div class="lg:col-span-6 space-y-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-sheet border border-paper-edge text-xs font-mono text-olive-mid">
-                <span>Artifact #01</span>
-                <span>•</span>
-                <span>Industry Talk &amp; GitHub</span>
+            <!-- Right Column: Details, LinkedIn Sharing, Group PDF & Member 4 Reflection -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper-sheet border border-paper-edge text-xs font-mono text-olive-mid">
+                  <span>Artifact #01</span>
+                  <span>•</span>
+                  <span>Industry Talk</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-tint border border-sage-pastel text-xs font-mono text-olive-deep">
+                  <span>Group S03-G7</span>
+                  <span>•</span>
+                  <span>Member 4 (Siti)</span>
+                </span>
               </div>
 
-              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-olive-deep">
-                Industry Talk: Creative &amp; Critical Thinking
-              </h3>
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-olive-deep">
+                  Industry Talk: Creative Thinking
+                </h3>
+                <p class="font-mono text-xs text-olive-mid mt-1">
+                  Speaker: Dr Zahari Othman (Director, CenT-TI) • 3 November 2026 (10:00 AM – 6:00 PM)
+                </p>
+              </div>
 
               <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-                Collaborated in Group <strong class="font-semibold text-ink-primary">S03-G7</strong> to analyze cognitive problem-solving in Data Engineering and document our findings in a structured GitHub repository. As <strong class="font-semibold text-ink-primary">Member 4 (Siti)</strong>, I authored my individual reflection on Higher-Order Thinking Skills (HOTS), mapped a <strong class="font-semibold text-ink-primary">3-Year Personal Development Plan</strong> (from Year 1 programming &amp; database foundations to Year 3 internships and open-source contributions), and outlined my career goal as a <strong class="font-semibold text-ink-primary">Field Data Engineer at AWS</strong>.
+                Attended the full-day <strong class="font-semibold text-ink-primary">Industry Talk on Creative Thinking</strong> led by Dr. Zahari Othman and shared my key takeaways on <strong class="font-semibold text-ink-primary">LinkedIn</strong> to document my continuous growth in Data Engineering. Together with Group <strong class="font-semibold text-ink-primary">S03-G7</strong>, we compiled our collective findings, metacognition insights, and problem-solving frameworks into our formal group reflection report (<strong class="font-semibold text-ink-primary">S03-G7.pdf</strong>) and GitHub repository.
               </p>
 
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Critical &amp; Creative Thinking</span>
-                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">HOTS &amp; Metacognition</span>
-                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Git &amp; Markdown Documentation</span>
-                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">3-Year Roadmap</span>
+              <!-- LinkedIn Post Highlight Callout -->
+              <div class="bg-paper-sheet/90 border border-paper-edge rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-olive-mid font-semibold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-olive-mid"></span>
+                    Shared on LinkedIn
+                  </p>
+                  <p class="text-xs text-ink-muted">
+                    Posted my industry talk reflections on creative &amp; critical thinking in Data Engineering.
+                  </p>
+                </div>
+                <!-- REPLACE href WITH YOUR ACTUAL LINKEDIN POST URL -->
+                <a
+                  href="https://www.linkedin.com/in/yourusername"
+                  target="_blank"
+                  rel="noopener"
+                  class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-sage-tint border border-sage-pastel text-olive-deep text-xs font-semibold hover:bg-sage-pastel transition-colors"
+                >
+                  View LinkedIn Post ↗
+                </a>
               </div>
 
-              <div class="pt-2 flex flex-wrap items-center gap-3">
+              <!-- Skill Tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Creative &amp; Critical Thinking</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Higher-Order Thinking (HOTS)</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Group Report (S03-G7.pdf)</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">3-Year Development Plan</span>
+              </div>
+
+              <!-- Action Buttons: Group PDF Report, GitHub Repo & Expandable Findings -->
+              <div class="pt-1 flex flex-wrap items-center gap-2.5">
                 <a
-                  href="https://github.com/amir-mujahid/industry-talk-creative-thinking"
+                  href="https://github.com/amir-mujahid/industry-talk-creative-thinking/blob/main/report/S03-G7.pdf"
                   target="_blank"
                   rel="noopener"
                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-olive-deep text-paper-sheet text-xs font-semibold hover:bg-olive-mid transition-colors shadow-xs"
                 >
-                  View GitHub Repo ↗
+                  Open Group PDF (S03-G7.pdf) ↗
                 </a>
                 <a
-                  href="https://github.com/amir-mujahid/industry-talk-creative-thinking/blob/main/report/individual-reflections.md"
+                  href="https://github.com/amir-mujahid/industry-talk-creative-thinking"
                   target="_blank"
                   rel="noopener"
                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-paper-sheet border border-paper-edge text-olive-deep text-xs font-semibold hover:bg-sage-tint transition-colors"
                 >
-                  Read Member 4 Reflection ↗
+                  GitHub Repo ↗
                 </a>
+                <button
+                  type="button"
+                  onclick="document.getElementById('groupFindingsDrawer').classList.toggle('hidden')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-tint border border-sage-pastel text-olive-deep text-xs font-semibold hover:bg-sage-pastel transition-colors"
+                >
+                  Read Key Findings ▾
+                </button>
+              </div>
+
+              <!-- Collapsible Group Findings & Individual Reflection Summary -->
+              <div id="groupFindingsDrawer" class="hidden bg-paper-sheet border border-paper-edge rounded-xl p-4 space-y-2.5 text-xs text-ink-muted leading-relaxed">
+                <div class="flex items-center justify-between border-b border-dashed border-paper-edge pb-2">
+                  <span class="font-mono font-semibold text-olive-deep">S03-G7 Findings &amp; Member 4 (Siti) Reflection Summary</span>
+                  <a
+                    href="https://github.com/amir-mujahid/industry-talk-creative-thinking/blob/main/report/individual-reflections.md"
+                    target="_blank"
+                    rel="noopener"
+                    class="font-mono text-[11px] text-olive-mid underline"
+                  >
+                    Full Markdown ↗
+                  </a>
+                </div>
+                <ul class="list-disc pl-4 space-y-1.5">
+                  <li><strong class="text-ink-primary">Core Cognitive Skills:</strong> Applying Creative Thinking, Critical Thinking, Mathematical Reasoning, and Higher-Order Thinking Skills (HOTS) to question assumptions and validate data reliability before building pipelines.</li>
+                  <li><strong class="text-ink-primary">3-Year Personal Development Plan:</strong> Year 1 focuses on programming, databases, and math logic; Year 2 expands to real-world messy datasets and scalable systems; Year 3 targets industry internships and open-source contributions.</li>
+                  <li><strong class="text-ink-primary">Career Goal:</strong> Aspiring to become a <strong class="text-ink-primary">Field Data Engineer at Amazon Web Services (AWS)</strong>, partnering with organizations to turn complex cloud data into practical business solutions.</li>
+                </ul>
               </div>
             </div>
 
@@ -604,6 +734,7 @@
 
         </div>
       </section>
+      
       <!-- ========================================================= -->
       <!-- SECTION 03: EDUCATION (ACADEMIC TIMELINE CARDS)           -->
       <!-- ========================================================= -->
