@@ -733,7 +733,7 @@
       </section>
       
       <!-- ========================================================= -->
-      <!-- SECTION 03: EDUCATION (TAP FOR SUBJECTS, NOTES & SKILLS)  -->
+      <!-- SECTION 03: EDUCATION (UTM, PRE-U & MRSM BATU PAHAT)      -->
       <!-- ========================================================= -->
       <section id="education" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -742,57 +742,50 @@
             <h2 class="font-serif text-3xl sm:text-4xl font-medium text-olive-deep mt-1">Education</h2>
           </div>
           <span class="font-mono text-xs text-ink-muted bg-sage-mist px-3 py-1 rounded-full border border-paper-edge">
-            Tap a card to view subjects, summaries &amp; skills mastered
+            Tap any card to view subjects, summaries &amp; skills mastered
           </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
 
           <!-- ========================================================= -->
           <!-- CARD 1: UNIVERSITI TEKNOLOGI MALAYSIA (UTM)               -->
           <!-- ========================================================= -->
-          <div
-            onclick="toggleEducationDrawer('utmSubjectsDrawer', 'utmChevron', 'utmHintText')"
-            role="button"
-            tabindex="0"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); toggleEducationDrawer('utmSubjectsDrawer', 'utmChevron', 'utmHintText');}"
-            class="scrapbook-hover group relative bg-paper-sheet border border-paper-edge rounded-2xl p-6 shadow-xs cursor-pointer select-none"
-          >
-            <div class="washi-tape w-20 h-4 rounded-xs absolute -top-2 right-6 rotate-1"></div>
+          <details class="scrapbook-hover group relative bg-paper-sheet border border-paper-edge rounded-2xl p-6 shadow-xs">
+            <summary class="list-none cursor-pointer select-none [&::-webkit-details-marker]:hidden">
+              <div class="washi-tape w-20 h-4 rounded-xs absolute -top-2 right-6 rotate-1"></div>
 
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-sage-pastel text-olive-deep font-mono text-[10px] uppercase tracking-wider font-semibold">
-                Current Degree
-              </span>
-              <span class="font-mono text-xs text-olive-mid">2026 – Present</span>
-            </div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-sage-pastel text-olive-deep font-mono text-[10px] uppercase tracking-wider font-semibold">
+                  Current Degree
+                </span>
+                <span class="font-mono text-xs text-olive-mid">2025 – Present</span>
+              </div>
 
-            <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep group-hover:text-olive-mid transition-colors">
-              Universiti Teknologi Malaysia (UTM)
-            </h3>
-            <p class="text-sm font-semibold text-olive-mid mt-0.5">
-              Bachelor of Computer Science (Data Engineering) with Honours
-            </p>
-            <p class="text-xs font-mono text-ink-muted mt-1">
-              Faculty of Computing • Johor Bahru, Malaysia
-            </p>
+              <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep group-hover:text-olive-mid transition-colors">
+                Universiti Teknologi Malaysia (UTM)
+              </h3>
+              <p class="text-sm font-semibold text-olive-mid mt-0.5">
+                Bachelor of Computer Science (Data Engineering) with Honours
+              </p>
+              <p class="text-xs font-mono text-ink-muted mt-1">
+                Faculty of Computing • Johor Bahru, Malaysia
+              </p>
 
-            <p class="text-sm text-ink-muted mt-3.5 leading-relaxed">
-              Building core foundations in data engineering ecosystems, programming techniques, discrete structures, and system design through collaborative coursework and industry seminars.
-            </p>
+              <p class="text-sm text-ink-muted mt-3.5 leading-relaxed">
+                Building core foundations in data engineering ecosystems, programming techniques, discrete structures, and system design through collaborative coursework and industry seminars.
+              </p>
 
-            <!-- Tap Indicator Bar -->
-            <div class="mt-4 pt-3 border-t border-dashed border-paper-edge flex items-center justify-between text-xs font-mono text-olive-mid">
-              <span id="utmHintText" class="font-semibold">Tap to view subjects, summaries &amp; skills</span>
-              <span id="utmChevron" class="inline-block transition-transform duration-300 text-sm">▾</span>
-            </div>
+              <!-- Tap Indicator Bar -->
+              <div class="mt-4 pt-3 border-t border-dashed border-paper-edge flex items-center justify-between text-xs font-mono text-olive-mid">
+                <span class="font-semibold group-open:hidden">Tap for subjects &amp; skills</span>
+                <span class="font-semibold hidden group-open:inline">Tap to hide subjects</span>
+                <span class="inline-block transition-transform duration-300 text-sm group-open:rotate-180">▾</span>
+              </div>
+            </summary>
 
             <!-- Collapsible Subjects, Summaries & Skills Mastered Drawer -->
-            <div
-              id="utmSubjectsDrawer"
-              onclick="event.stopPropagation()"
-              class="hidden mt-4 pt-4 border-t border-paper-edge space-y-3.5 cursor-default"
-            >
+            <div class="mt-4 pt-4 border-t border-paper-edge space-y-3.5">
               <!-- SUBJECT 1 -->
               <div class="bg-sage-mist/80 border border-sage-pastel rounded-xl p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -875,52 +868,45 @@
                 </div>
               </div>
             </div>
-          </div>
+          </details>
 
           <!-- ========================================================= -->
           <!-- CARD 2: PRE-UNIVERSITY / FOUNDATION                       -->
           <!-- ========================================================= -->
-          <div
-            onclick="toggleEducationDrawer('preUniSubjectsDrawer', 'preUniChevron', 'preUniHintText')"
-            role="button"
-            tabindex="0"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); toggleEducationDrawer('preUniSubjectsDrawer', 'preUniChevron', 'preUniHintText');}"
-            class="scrapbook-hover-alt group relative bg-paper-sheet border border-paper-edge rounded-2xl p-6 shadow-xs cursor-pointer select-none"
-          >
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-md bg-sage-tint border border-sage-pastel text-olive-deep font-mono text-[10px] uppercase tracking-wider font-semibold">
-                Pre-University
-              </span>
-              <span class="font-mono text-xs text-olive-mid">2025 – 2026</span>
-            </div>
+          <details class="scrapbook-hover-alt group relative bg-paper-sheet border border-paper-edge rounded-2xl p-6 shadow-xs">
+            <summary class="list-none cursor-pointer select-none [&::-webkit-details-marker]:hidden">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-sage-tint border border-sage-pastel text-olive-deep font-mono text-[10px] uppercase tracking-wider font-semibold">
+                  Pre-University
+                </span>
+                <span class="font-mono text-xs text-olive-mid">2025</span>
+              </div>
 
-            <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep group-hover:text-olive-mid transition-colors">
-              Universiti Teknologi Mara (UiTM)
-            </h3>
-            <p class="text-sm font-semibold text-olive-mid mt-0.5">
-              Foundation of Engineering
-            </p>
-            <p class="text-xs font-mono text-ink-muted mt-1">
-              Centre of Foundation Studies Cawangan Selangor, Dengkil
-            </p>
+              <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep group-hover:text-olive-mid transition-colors">
+                Foundation / Matriculation College
+              </h3>
+              <p class="text-sm font-semibold text-olive-mid mt-0.5">
+                Physical Science / Computer Science Stream
+              </p>
+              <p class="text-xs font-mono text-ink-muted mt-1">
+                Replace with your pre-university institution &amp; location
+              </p>
 
-            <p class="text-sm text-ink-muted mt-3.5 leading-relaxed">
-              Strengthened analytical problem-solving across mathematics, computing fundamentals, and scientific inquiry prior to entering UTM’s Data Engineering programme.
-            </p>
+              <p class="text-sm text-ink-muted mt-3.5 leading-relaxed">
+                Strengthened analytical problem-solving across mathematics, computing fundamentals, and scientific inquiry prior to entering UTM’s Data Engineering programme.
+              </p>
 
-            <!-- Tap Indicator Bar -->
-            <div class="mt-4 pt-3 border-t border-dashed border-paper-edge flex items-center justify-between text-xs font-mono text-olive-mid">
-              <span id="preUniHintText" class="font-semibold">Tap to view subjects, summaries &amp; skills</span>
-              <span id="preUniChevron" class="inline-block transition-transform duration-300 text-sm">▾</span>
-            </div>
+              <!-- Tap Indicator Bar -->
+              <div class="mt-4 pt-3 border-t border-dashed border-paper-edge flex items-center justify-between text-xs font-mono text-olive-mid">
+                <span class="font-semibold group-open:hidden">Tap for subjects &amp; skills</span>
+                <span class="font-semibold hidden group-open:inline">Tap to hide subjects</span>
+                <span class="inline-block transition-transform duration-300 text-sm group-open:rotate-180">▾</span>
+              </div>
+            </summary>
 
             <!-- Collapsible Pre-U Subjects, Summaries & Skills Mastered Drawer -->
-            <div
-              id="preUniSubjectsDrawer"
-              onclick="event.stopPropagation()"
-              class="hidden mt-4 pt-4 border-t border-paper-edge space-y-3.5 cursor-default"
-            >
-              <!-- Foundation of Computing I & II -->
+            <div class="mt-4 pt-4 border-t border-paper-edge space-y-3.5">
+              <!-- SUBJECT 1 -->
               <div class="bg-sage-mist/80 border border-sage-pastel rounded-xl p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] font-bold text-olive-deep">Computer Science</span>
@@ -954,22 +940,6 @@
                 </div>
               </div>
 
-              <!-- SUBJECT 3 -->
-              <div class="bg-sage-mist/80 border border-sage-pastel rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-bold text-olive-deep">Physics &amp; Scientific Inquiry</span>
-                  <span class="px-2 py-0.5 rounded bg-paper-sheet font-mono text-[10px] text-olive-mid">Core</span>
-                </div>
-                <p class="text-xs text-ink-muted leading-relaxed">
-                  Practiced quantitative measurement, lab data recording, error analysis, and hypothesis testing.
-                </p>
-                <div class="pt-1 flex flex-wrap items-center gap-1.5">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-olive-mid font-semibold mr-0.5">Skills Mastered:</span>
-                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Quantitative Analysis</span>
-                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Scientific Reporting</span>
-                </div>
-              </div>
-
               <!-- Overall Skills Mastered Summary Box -->
               <div class="bg-sage-tint/90 border border-olive-mid/30 rounded-xl p-3.5 space-y-2">
                 <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-olive-deep">
@@ -982,10 +952,114 @@
                 </div>
               </div>
             </div>
-          </div>
+          </details>
+
+          <!-- ========================================================= -->
+          <!-- CARD 3: MRSM BATU PAHAT (SECONDARY HIGH SCHOOL)           -->
+          <!-- ========================================================= -->
+          <details class="scrapbook-hover group relative bg-paper-sheet border border-paper-edge rounded-2xl p-6 shadow-xs">
+            <summary class="list-none cursor-pointer select-none [&::-webkit-details-marker]:hidden">
+              <div class="washi-tape w-20 h-4 rounded-xs absolute -top-2 left-6 -rotate-2"></div>
+
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-sage-tint border border-sage-pastel text-olive-deep font-mono text-[10px] uppercase tracking-wider font-semibold">
+                  Secondary High School
+                </span>
+                <span class="font-mono text-xs text-olive-mid">2020 – 2025</span>
+              </div>
+
+              <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep group-hover:text-olive-mid transition-colors">
+                MRSM Batu Pahat
+              </h3>
+              <p class="text-sm font-semibold text-olive-mid mt-0.5">
+                Sijil Pelajaran Malaysia (SPM) • Pure Science Stream
+              </p>
+              <p class="text-xs font-mono text-ink-muted mt-1">
+                MARA Junior Science College • Batu Pahat, Johor
+              </p>
+
+              <p class="text-sm text-ink-muted mt-3.5 leading-relaxed">
+                Completed five years of boarding school education grounded in STEM excellence, independent study discipline, leadership, and collaborative teamwork.
+              </p>
+
+              <!-- Tap Indicator Bar -->
+              <div class="mt-4 pt-3 border-t border-dashed border-paper-edge flex items-center justify-between text-xs font-mono text-olive-mid">
+                <span class="font-semibold group-open:hidden">Tap for subjects &amp; skills</span>
+                <span class="font-semibold hidden group-open:inline">Tap to hide subjects</span>
+                <span class="inline-block transition-transform duration-300 text-sm group-open:rotate-180">▾</span>
+              </div>
+            </summary>
+
+            <!-- Collapsible MRSM Batu Pahat Subjects, Summaries & Skills Mastered Drawer -->
+            <div class="mt-4 pt-4 border-t border-paper-edge space-y-3.5">
+              <!-- SUBJECT 1 -->
+              <div class="bg-sage-mist/80 border border-sage-pastel rounded-xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-bold text-olive-deep">Additional Mathematics &amp; Mathematics</span>
+                  <span class="px-2 py-0.5 rounded bg-paper-sheet font-mono text-[10px] text-olive-mid">SPM</span>
+                </div>
+                <p class="text-xs text-ink-muted leading-relaxed">
+                  Built strong quantitative foundations in algebra, functions, trigonometry, coordinate geometry, statistics, and introductory calculus.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-olive-mid font-semibold mr-0.5">Skills Mastered:</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Algebraic Reasoning</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Statistical Analysis</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Problem Solving</span>
+                </div>
+              </div>
+
+              <!-- SUBJECT 2 -->
+              <div class="bg-sage-mist/80 border border-sage-pastel rounded-xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-bold text-olive-deep">Pure Sciences (Physics, Chemistry &amp; Biology)</span>
+                  <span class="px-2 py-0.5 rounded bg-paper-sheet font-mono text-[10px] text-olive-mid">SPM</span>
+                </div>
+                <p class="text-xs text-ink-muted leading-relaxed">
+                  Conducted structured laboratory experiments, analyzed experimental observations, and applied scientific principles to real-world systems.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-olive-mid font-semibold mr-0.5">Skills Mastered:</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Scientific Method</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Data Observation</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Lab Reporting</span>
+                </div>
+              </div>
+
+              <!-- SUBJECT 3 -->
+              <div class="bg-sage-mist/80 border border-sage-pastel rounded-xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] font-bold text-olive-deep">Computer Science / ICT &amp; Co-Curriculum</span>
+                  <span class="px-2 py-0.5 rounded bg-paper-sheet font-mono text-[10px] text-olive-mid">MRSM</span>
+                </div>
+                <p class="text-xs text-ink-muted leading-relaxed">
+                  Developed early computational thinking, digital literacy, public speaking, and peer leadership within MRSM’s residential campus community.
+                </p>
+                <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-olive-mid font-semibold mr-0.5">Skills Mastered:</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Computational Thinking</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Team Leadership</span>
+                  <span class="pill-hover px-2 py-0.5 rounded-md bg-paper-sheet border border-paper-edge text-[10px] font-medium text-olive-deep">Time Management</span>
+                </div>
+              </div>
+
+              <!-- Overall Skills Mastered Summary Box -->
+              <div class="bg-sage-tint/90 border border-olive-mid/30 rounded-xl p-3.5 space-y-2">
+                <p class="font-mono text-[11px] font-bold uppercase tracking-wider text-olive-deep">
+                  ✓ Overall Skills Mastered at MRSM Batu Pahat
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="pill-hover px-2.5 py-0.5 rounded-full bg-olive-deep text-paper-sheet text-[11px] font-medium">STEM &amp; Add Maths Foundation</span>
+                  <span class="pill-hover px-2.5 py-0.5 rounded-full bg-olive-deep text-paper-sheet text-[11px] font-medium">Self-Discipline &amp; Resilience</span>
+                  <span class="pill-hover px-2.5 py-0.5 rounded-full bg-olive-deep text-paper-sheet text-[11px] font-medium">Collaborative Leadership</span>
+                </div>
+              </div>
+            </div>
+          </details>
 
         </div>
       </section>
+      
       <!-- ========================================================= -->
       <!-- SECTION 04: COURSE REFLECTION (LINED NOTEBOOK SHEET)      -->
       <!-- ========================================================= -->
