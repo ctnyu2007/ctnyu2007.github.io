@@ -440,7 +440,7 @@
       <!-- ========================================================= -->
       <!-- SECTION 02: SELECTED WORK (WITH WASHI-TAPED ARTIFACT)     -->
       <!-- ========================================================= -->
-      <section id="work" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
+    <section id="work" class="p-6 sm:p-10 lg:p-12 border-b border-dashed border-paper-edge scroll-mt-10">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-olive-mid">Artifact Archive • 02</span>
@@ -451,63 +451,159 @@
           </span>
         </div>
 
-        <!-- Featured Artifact Card -->
-        <article class="bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="space-y-6">
 
-          <!-- Left: Scrapbook Screenshot Frame -->
-          <div class="lg:col-span-6 relative">
-            <div class="washi-tape w-28 h-5 rounded-xs absolute -top-2.5 left-6 -rotate-2 z-10"></div>
-            <div class="bg-white p-3 rounded-xl border border-paper-edge shadow-sm">
-              <div class="aspect-video rounded-lg overflow-hidden bg-sage-tint border border-sage-pastel flex items-center justify-center relative">
-                <!-- REPLACE src="images/project-screenshot.png" WITH YOUR ACTUAL SCREENSHOT -->
-                <img
-                  src="images/project-screenshot.png"
-                  alt="Screenshot of my Figma prototype"
-                  onerror="this.style.display='none'; document.getElementById('figmaFallback').classList.remove('hidden');"
-                  class="w-full h-full object-cover"
-                />
-                <!-- Clean Pastel Placeholder if local image isn't added yet -->
-                <div id="figmaFallback" class="hidden p-6 text-center space-y-2">
-                  <div class="w-10 h-10 rounded-full bg-sage-pastel text-olive-deep mx-auto flex items-center justify-center font-serif italic text-lg">
-                    F
+          <!-- ========================================================= -->
+          <!-- ARTIFACT #01: INDUSTRY TALK (CREATIVE & CRITICAL THINKING) -->
+          <!-- ========================================================= -->
+          <article class="bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+            <!-- Left: Scrapbook GitHub Preview Frame -->
+            <div class="lg:col-span-6 relative">
+              <div class="washi-tape w-28 h-5 rounded-xs absolute -top-2.5 left-6 -rotate-2 z-10"></div>
+              <div class="bg-white p-3 rounded-xl border border-paper-edge shadow-sm">
+                <div class="aspect-video rounded-lg overflow-hidden bg-sage-tint border border-sage-pastel flex items-center justify-center relative">
+                  <!-- OPTIONAL: Save a screenshot of your GitHub repo at images/industry-talk.png -->
+                  <img
+                    src="images/industry-talk.png"
+                    alt="Screenshot of Industry Talk Creative Thinking GitHub Repository"
+                    onerror="this.style.display='none'; document.getElementById('industryTalkFallback').classList.remove('hidden');"
+                    class="w-full h-full object-cover"
+                  />
+                  <!-- Styled GitHub Repository Card Fallback (Shows automatically if no screenshot is uploaded yet) -->
+                  <div id="industryTalkFallback" class="hidden w-full h-full p-5 flex flex-col justify-between bg-paper-sheet text-left">
+                    <div class="flex items-center justify-between gap-2 border-b border-paper-edge pb-2.5">
+                      <span class="font-mono text-xs font-semibold text-olive-deep truncate">
+                        amir-mujahid / industry-talk-creative-thinking
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full bg-sage-tint border border-sage-pastel font-mono text-[10px] text-olive-mid shrink-0">
+                        Public Repo
+                      </span>
+                    </div>
+                    <div class="my-auto py-2 space-y-1.5 font-mono text-[11px] text-ink-muted">
+                      <div class="flex items-center justify-between bg-sage-mist/70 px-2.5 py-1 rounded-md">
+                        <span>📁 documentation/</span>
+                        <span class="text-[10px]">member-contributions.md</span>
+                      </div>
+                      <div class="flex items-center justify-between bg-sage-mist/70 px-2.5 py-1 rounded-md border border-sage-pastel">
+                        <span class="font-semibold text-olive-deep">📄 report/individual-reflections.md</span>
+                        <span class="text-[10px] text-olive-mid">Member 4 - Siti</span>
+                      </div>
+                      <div class="flex items-center justify-between bg-sage-mist/70 px-2.5 py-1 rounded-md">
+                        <span>📁 video-lifecycle/</span>
+                        <span class="text-[10px]">S03-G7.pdf</span>
+                      </div>
+                    </div>
+                    <div class="text-[10px] font-mono text-olive-mid flex items-center justify-between pt-1 border-t border-dashed border-paper-edge">
+                      <span>Branch: main</span>
+                      <span>68 Commits • Group S03-G7</span>
+                    </div>
                   </div>
-                  <p class="font-serif text-base text-olive-deep">Design Thinking &amp; Figma Prototype</p>
-                  <p class="font-mono text-[11px] text-ink-muted">Place your screenshot at: <code>images/project-screenshot.png</code></p>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-ink-muted px-1">
+                  <span>report/individual-reflections.md</span>
+                  <span>GitHub • Group S03-G7</span>
                 </div>
               </div>
-              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-ink-muted px-1">
-                <span>fig_01_prototype.png</span>
-                <span>UI/UX • Empathy Map</span>
+            </div>
+
+            <!-- Right: Artifact Explanation & Member 4 Contribution -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-sheet border border-paper-edge text-xs font-mono text-olive-mid">
+                <span>Artifact #01</span>
+                <span>•</span>
+                <span>Industry Talk &amp; GitHub</span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-olive-deep">
+                Industry Talk: Creative &amp; Critical Thinking
+              </h3>
+
+              <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                Collaborated in Group <strong class="font-semibold text-ink-primary">S03-G7</strong> to analyze cognitive problem-solving in Data Engineering and document our findings in a structured GitHub repository. As <strong class="font-semibold text-ink-primary">Member 4 (Siti)</strong>, I authored my individual reflection on Higher-Order Thinking Skills (HOTS), mapped a <strong class="font-semibold text-ink-primary">3-Year Personal Development Plan</strong> (from Year 1 programming &amp; database foundations to Year 3 internships and open-source contributions), and outlined my career goal as a <strong class="font-semibold text-ink-primary">Field Data Engineer at AWS</strong>.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Critical &amp; Creative Thinking</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">HOTS &amp; Metacognition</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Git &amp; Markdown Documentation</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">3-Year Roadmap</span>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://github.com/amir-mujahid/industry-talk-creative-thinking"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-olive-deep text-paper-sheet text-xs font-semibold hover:bg-olive-mid transition-colors shadow-xs"
+                >
+                  View GitHub Repo ↗
+                </a>
+                <a
+                  href="https://github.com/amir-mujahid/industry-talk-creative-thinking/blob/main/report/individual-reflections.md"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-paper-sheet border border-paper-edge text-olive-deep text-xs font-semibold hover:bg-sage-tint transition-colors"
+                >
+                  Read Member 4 Reflection ↗
+                </a>
               </div>
             </div>
-          </div>
 
-          <!-- Right: Artifact Explanation -->
-          <div class="lg:col-span-6 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-sheet border border-paper-edge text-xs font-mono text-olive-mid">
-              <span>Artifact #01</span>
-              <span>•</span>
-              <span>Design Thinking</span>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- HOW TO ADD MORE PROJECTS LATER (COPY & PASTE THIS BLOCK)  -->
+          <!-- ========================================================= -->
+          <!--
+          <article class="bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <div class="lg:col-span-6 relative">
+              <div class="washi-tape w-28 h-5 rounded-xs absolute -top-2.5 left-6 -rotate-2 z-10"></div>
+              <div class="bg-white p-3 rounded-xl border border-paper-edge shadow-sm">
+                <div class="aspect-video rounded-lg overflow-hidden bg-sage-tint border border-sage-pastel">
+                  <img src="images/project-screenshot.png" alt="Project Screenshot" class="w-full h-full object-cover" />
+                </div>
+                <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-ink-muted px-1">
+                  <span>fig_02_prototype.png</span>
+                  <span>UI/UX • Empathy Map</span>
+                </div>
+              </div>
             </div>
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-sheet border border-paper-edge text-xs font-mono text-olive-mid">
+                <span>Artifact #02</span>
+                <span>•</span>
+                <span>Design Thinking</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-olive-deep">Design Thinking and Figma</h3>
+              <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                Write your project description and your contribution here.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Figma</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Wireframing</span>
+              </div>
+            </div>
+          </article>
+          -->
 
-            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-olive-deep">
-              Design Thinking and Figma
+          <!-- ========================================================= -->
+          <!-- MORE PROJECTS COMING SOON SCRAPBOOK CARD                  -->
+          <!-- ========================================================= -->
+          <div class="border-2 border-dashed border-sage-pastel bg-paper-desk/50 rounded-2xl p-6 sm:p-8 text-center space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-sage-tint border border-sage-pastel font-mono text-[11px] uppercase tracking-widest text-olive-mid">
+              Artifact #02 • In Progress
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-medium text-olive-deep">
+              More Projects &amp; Updates Coming Soon
             </h3>
-
-            <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-              Explain the artifact and your contribution here. Describe the user problem your group identified during the empathy and define phases, how you translated user pain points into wireframes, and your specific role in designing interactive flows in Figma.
+            <p class="text-xs sm:text-sm text-ink-muted max-w-xl mx-auto leading-relaxed">
+              Currently working on upcoming SCST1133 Design Thinking prototypes, SQL data-cleaning labs, and Python mini-projects. New artifacts will be logged directly from GitHub as they are completed.
             </p>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Empathy Mapping</span>
-              <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Wireframing</span>
-              <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Interactive Prototyping</span>
-            </div>
           </div>
 
-        </article>
+        </div>
       </section>
-
       <!-- ========================================================= -->
       <!-- SECTION 03: EDUCATION (ACADEMIC TIMELINE CARDS)           -->
       <!-- ========================================================= -->
