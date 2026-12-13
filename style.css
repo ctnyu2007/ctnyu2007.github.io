@@ -20,3 +20,62 @@ section {
 }
 img { max-width: 100%; height: auto; }
 a { color: #8a1538; }
+
+/* ========================================================= */
+/* BOTANICAL SCRAPBOOK CURSOR HOVER MOTIONS                  */
+/* ========================================================= */
+.scrapbook-hover {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+  will-change: transform;
+}
+
+.scrapbook-hover:hover {
+  transform: translateY(-5px) rotate(-0.6deg);
+  box-shadow: 0 14px 28px -10px rgba(51, 63, 43, 0.16);
+  border-color: #738564;
+}
+
+/* Slight opposite tilt for right-hand cards (e.g., Pre-University card) */
+.scrapbook-hover-alt {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+  will-change: transform;
+}
+
+.scrapbook-hover-alt:hover {
+  transform: translateY(-5px) rotate(0.6deg);
+  box-shadow: 0 14px 28px -10px rgba(51, 63, 43, 0.16);
+  border-color: #738564;
+}
+
+/* Washi tape gently peels/wiggles when hovering over its card */
+.scrapbook-hover .washi-tape,
+.scrapbook-hover-alt .washi-tape {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scrapbook-hover:hover .washi-tape {
+  transform: translateY(-2px) rotate(1.5deg) scale(1.03);
+}
+
+.scrapbook-hover-alt:hover .washi-tape {
+  transform: translateY(-2px) rotate(-1.5deg) scale(1.03);
+}
+
+/* Tactile pop for skill tags, course pills, and action buttons */
+.pill-hover {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pill-hover:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 10px -3px rgba(51, 63, 43, 0.12);
+}
