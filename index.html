@@ -208,7 +208,7 @@
                 class="inline-flex items-center gap-1.5 font-mono text-[11px] text-olive-deep bg-sage-tint border border-sage-pastel px-2.5 py-1 rounded-full hover:bg-sage-pastel transition-colors"
               >
                 <span>↻</span>
-                <span id="stackCounterLabel">1 / 3</span>
+                <span id="stackCounterLabel">1 / 2</span>
               </button>
 
               <div class="flex items-center gap-2">
@@ -1215,25 +1215,22 @@
 
   <!-- INTERACTIVE SCRIPTS: Polaroid Photo Stack, Elevator Pitch Editor & Active Folder Tab Highlight -->
   <script>
+    
+ <!-- INTERACTIVE SCRIPTS: Polaroid Photo Stack, Elevator Pitch Editor & Active Folder Tab Highlight -->
+  <script>
     // =========================================================
     // 1. INTERACTIVE POLAROID PHOTO STACK (CLICK TO SWAP)
     // =========================================================
-    // Replace these 3 objects with your own image files (e.g. 'images/photo1.jpg') and captions!
     const defaultPhotoDeck = [
       {
-        src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80',
-        caption: 'Siti Nuraishah • Field Note #01',
+        src: 'images/profile-potrait.jpg',
+        caption: 'Profile Portrait • Field Note #01',
         tag: 'portrait'
       },
       {
-        src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80',
-        caption: 'SCST1133 • Design Sprint',
-        tag: 'teamwork'
-      },
-      {
-        src: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80',
-        caption: 'Data Lab • UTM Campus',
-        tag: 'coding'
+        src: 'images/utm-campus-life.jpg',
+        caption: 'UTM Campus Life • Field Note #02',
+        tag: 'campus'
       }
     ];
 
@@ -1253,7 +1250,7 @@
 
       deckEl.innerHTML = '';
 
-      // Render up to 3 visible stacked cards from back to front
+      // Render up to 2 visible stacked cards from back to front
       const visibleCount = Math.min(photoDeck.length, 3);
       for (let i = visibleCount - 1; i >= 0; i--) {
         const item = photoDeck[i];
