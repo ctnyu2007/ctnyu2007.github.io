@@ -24,29 +24,29 @@
           },
           colors: {
             olive: {
-              deep: '#2F3D29',
-              mid: '#4F6344',
-              soft: '#7A8E6E',
+              deep: '#162A1F',   // Deep forest green (headings, primary buttons)
+              mid:  '#244031',   // Rich emerald-olive (subtitles, pills, hover)
+              soft: '#4D6B58',   // Muted botanical green
             },
             sage: {
-              pastel: '#D8E2CA',
-              tint: '#EBF0E3',
-              mist: '#F4F7EF',
+              pastel: '#A3B5A8', // Deeper muted green borders
+              tint:   '#DCE4DD', // Soft tinted chips & button fills
+              mist:   '#E8EDE9', // Artifact card backgrounds (less bright)
             },
             paper: {
-              desk: '#F3F0E6',
-              sheet: '#FCFBF7',
-              edge: '#D8D4C5',
+              desk:  '#1A2E23',  // Dark elegant forest desk
+              sheet: '#F7F5F0',  // Warm off-white main sheet
+              edge:  '#C9C4B8',  // Subtle paper border
             },
             ink: {
-              primary: '#23281E',
-              muted: '#5A6152',
+              primary: '#1A241E', // Deep charcoal-green body text
+              muted:   '#3F4E44', // Readable muted body text
             },
             accent: {
-              deep: '#B34323',
-              mid: '#C85535',
-              soft: '#F7E7DF',
-              edge: '#E5C3B5',
+              deep: '#8C351E',   // Slightly deeper terracotta for elegance
+              mid:  '#A6452B',
+              soft: '#F2E0D8',
+              edge: '#D9B6A8',
             }
           }
         }
@@ -55,14 +55,14 @@
   </script>
 
   <style>
-    /* Subtle Botanical Desk Background */
+    /* Dark Elegant Botanical Desk Background */
     body {
-      background-color: #F5F4ED;
+      background-color: #162A1F;
       background-image:
-        radial-gradient(#C8D2B8 1.15px, transparent 1.15px),
-        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2399A889' stroke-width='1.1' stroke-opacity='0.22'%3E%3Cpath d='M25 92 C35 72, 52 58, 74 46'/%3E%3Cpath d='M42 74 C36 63, 41 53, 50 54 C52 63, 47 71, 42 74 Z'/%3E%3Cpath d='M55 62 C64 64, 71 58, 68 50 C60 49, 55 55, 55 62 Z'/%3E%3Cpath d='M65 51 C61 42, 66 34, 73 36 C74 43, 70 49, 65 51 Z'/%3E%3Ccircle cx='92' cy='26' r='2.5'/%3E%3Cpath d='M92 19 V22 M92 30 V33 M85 26 H88 M96 26 H99'/%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(#2C4A39 1.15px, transparent 1.15px),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%236B8F78' stroke-width='1.1' stroke-opacity='0.18'%3E%3Cpath d='M25 92 C35 72, 52 58, 74 46'/%3E%3Cpath d='M42 74 C36 63, 41 53, 50 54 C52 63, 47 71, 42 74 Z'/%3E%3Cpath d='M55 62 C64 64, 71 58, 68 50 C60 49, 55 55, 55 62 Z'/%3E%3Cpath d='M65 51 C61 42, 66 34, 73 36 C74 43, 70 49, 65 51 Z'/%3E%3Ccircle cx='92' cy='26' r='2.5'/%3E%3Cpath d='M92 19 V22 M92 30 V33 M85 26 H88 M96 26 H99'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 24px 24px, 140px 140px;
-      color: #262E20;
+      color: #1A241E;
     }
 
     /* Translucent Terracotta Washi Tape Strip */
