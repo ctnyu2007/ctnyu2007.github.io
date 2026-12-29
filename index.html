@@ -15,43 +15,6 @@
 
   <script>
     tailwind.config = {
-
-<style>
-    /* Dark Elegant Botanical Desk Background */
-    body {
-      background-color: #162A1F;
-      background-image:
-        radial-gradient(#2C4A39 1.15px, transparent 1.15px),
-        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%236B8F78' stroke-width='1.1' stroke-opacity='0.18'%3E%3Cpath d='M25 92 C35 72, 52 58, 74 46'/%3E%3Cpath d='M42 74 C36 63, 41 53, 50 54 C52 63, 47 71, 42 74 Z'/%3E%3Cpath d='M55 62 C64 64, 71 58, 68 50 C60 49, 55 55, 55 62 Z'/%3E%3Cpath d='M65 51 C61 42, 66 34, 73 36 C74 43, 70 49, 65 51 Z'/%3E%3Ccircle cx='92' cy='26' r='2.5'/%3E%3Cpath d='M92 19 V22 M92 30 V33 M85 26 H88 M96 26 H99'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 24px 24px, 140px 140px;
-      color: #1A241E;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Soft Rotating Complementary Background Glow */
-    body::before {
-      content: "";
-      position: fixed;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 30% 30%, rgba(107, 143, 120, 0.22) 0%, transparent 40%),
-        radial-gradient(circle at 70% 70%, rgba(166, 69, 43, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 75% 25%, rgba(217, 182, 168, 0.10) 0%, transparent 38%);
-      animation: rotateBgGlow 32s linear infinite;
-    }
-
-    @keyframes rotateBgGlow {
-      0%   { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  </style>
-      
       theme: {
         extend: {
           fontFamily: {
