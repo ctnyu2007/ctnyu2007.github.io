@@ -685,7 +685,7 @@
 
           </article>
 
- <!-- ========================================================= -->
+          <!-- ========================================================= -->
           <!-- ARTIFACT #02: DATA ENGINEERING LIFECYCLE VIDEO (FORMULA 1)-->
           <!-- ========================================================= -->
           <article class="scrapbook-hover bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
@@ -781,6 +781,191 @@
                 </a>
               </div>
             </div>
+          </article>
+
+          <!-- ========================================================= -->
+          <!-- ARTIFACT #03: [YOUR PROJECT TITLE HERE]                   -->
+          <!-- ========================================================= -->
+          <article class="bg-sage-mist/70 border border-paper-edge rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- Left Column: Switchable Poster/Screenshot & GitHub Repo Scrapbook Frame -->
+            <div class="lg:col-span-5 relative">
+              <div class="washi-tape w-28 h-5 rounded-xs absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-2 z-10"></div>
+
+              <div class="bg-white p-3.5 rounded-xl border border-paper-edge shadow-sm">
+                <!-- Media Switcher Pills -->
+                <div class="flex items-center justify-between gap-1.5 mb-2.5 bg-sage-mist p-1 rounded-lg border border-paper-edge">
+                  <button
+                    type="button"
+                    id="tabPosterBtn03"
+                    onclick="switchArtifact03Media('poster')"
+                    class="flex-1 py-1 px-2 rounded-md bg-olive-deep text-paper-sheet font-mono text-[11px] font-medium transition-colors"
+                  >
+                    Project Preview
+                  </button>
+                  <button
+                    type="button"
+                    id="tabRepoBtn03"
+                    onclick="switchArtifact03Media('repo')"
+                    class="flex-1 py-1 px-2 rounded-md text-olive-mid hover:text-olive-deep font-mono text-[11px] font-medium transition-colors"
+                  >
+                    GitHub Repo
+                  </button>
+                </div>
+
+                <!-- VIEW A: Project Image / Poster -->
+                <div id="artifact03PosterView" class="aspect-[4/4.6] rounded-lg overflow-hidden bg-sage-tint border border-sage-pastel relative">
+                  <!-- SAVE YOUR IMAGE IN images/project-03.jpg -->
+                  <img
+                    src="ortech-industry-talk.jpg"
+                    alt="Your Project Title Here"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+
+                <!-- VIEW B: GitHub Repository File Tree -->
+                <div id="artifact03RepoView" class="hidden aspect-[4/4.6] rounded-lg overflow-hidden bg-paper-sheet border border-sage-pastel p-4 flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between gap-2 border-b border-paper-edge pb-2.5">
+                    <span class="font-mono text-[11px] font-semibold text-olive-deep truncate">
+                      your-username / your-repo-name
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-sage-tint border border-sage-pastel font-mono text-[9px] text-olive-mid shrink-0">
+                      Public
+                    </span>
+                  </div>
+
+                  <div class="my-auto py-2 space-y-2 font-mono text-[11px] text-ink-muted">
+                    <div class="flex items-center justify-between bg-sage-mist/80 px-2.5 py-1.5 rounded-md">
+                      <span>📁 folder-name/</span>
+                      <span class="text-[10px]">description</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-sage-mist/80 px-2.5 py-1.5 rounded-md border border-sage-pastel">
+                      <span class="font-semibold text-olive-deep">📄 report.pdf</span>
+                      <span class="text-[10px] text-olive-mid">Final Report</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-sage-mist/80 px-2.5 py-1.5 rounded-md border border-sage-pastel">
+                      <span class="font-semibold text-olive-deep">📄 README.md</span>
+                      <span class="text-[10px] text-olive-mid">Documentation</span>
+                    </div>
+                  </div>
+
+                  <div class="text-[10px] font-mono text-olive-mid flex items-center justify-between pt-2 border-t border-dashed border-paper-edge">
+                    <span>Branch: main</span>
+                    <span>S03-G7</span>
+                  </div>
+                </div>
+
+                <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-ink-muted px-1">
+                  <span>Organizer / Team</span>
+                  <span>Date</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Details, Highlight Box, PDF, GitHub & Expandable Findings -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper-sheet border border-paper-edge text-xs font-mono text-olive-mid">
+                  <span>Artifact #03</span>
+                  <span>•</span>
+                  <span>Category</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-tint border border-sage-pastel text-xs font-mono text-olive-deep">
+                  <span>Group S03-G7</span>
+                  <span>•</span>
+                  <span>Member 4 (Siti)</span>
+                </span>
+              </div>
+
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-olive-deep">
+                  Your Project Title Here
+                </h3>
+                <p class="font-mono text-xs text-olive-mid mt-1">
+                  Subtitle / Speaker / Location • Date
+                </p>
+              </div>
+
+              <p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+                Write your project description here, highlighting <strong class="font-semibold text-ink-primary">key tools or frameworks</strong> and your specific contribution to the project or team.
+              </p>
+
+              <!-- Highlight Callout Box (Optional — remove if not needed) -->
+              <div class="bg-paper-sheet/90 border border-paper-edge rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-olive-mid font-semibold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-olive-mid"></span>
+                    Featured Link / Update
+                  </p>
+                  <p class="text-xs text-ink-muted">
+                    Short note about a LinkedIn post, live prototype, or presentation deck.
+                  </p>
+                </div>
+                <a
+                  href="YOUR_FEATURED_LINK_HERE"
+                  target="_blank"
+                  rel="noopener"
+                  class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-sage-tint border border-sage-pastel text-olive-deep text-xs font-semibold hover:bg-sage-pastel transition-colors"
+                >
+                  View Post / Demo ↗
+                </a>
+              </div>
+
+              <!-- Skill Tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Skill Tag 1</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Skill Tag 2</span>
+                <span class="px-2.5 py-1 rounded-md bg-paper-sheet border border-paper-edge text-xs text-olive-deep font-medium">Skill Tag 3</span>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                <a
+                  href="YOUR_PDF_OR_MAIN_LINK"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-olive-deep text-paper-sheet text-xs font-semibold hover:bg-olive-mid transition-colors shadow-xs"
+                >
+                  Open Report / Project ↗
+                </a>
+                <a
+                  href="YOUR_GITHUB_REPO_LINK"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-paper-sheet border border-paper-edge text-olive-deep text-xs font-semibold hover:bg-sage-tint transition-colors"
+                >
+                  GitHub Repo ↗
+                </a>
+                <button
+                  type="button"
+                  onclick="document.getElementById('groupFindingsDrawer03').classList.toggle('hidden')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-tint border border-sage-pastel text-olive-deep text-xs font-semibold hover:bg-sage-pastel transition-colors"
+                >
+                  Read Key Findings ▾
+                </button>
+              </div>
+
+              <!-- Collapsible Findings Drawer -->
+              <div id="groupFindingsDrawer03" class="hidden bg-paper-sheet border border-paper-edge rounded-xl p-4 space-y-2.5 text-xs text-ink-muted leading-relaxed">
+                <div class="flex items-center justify-between border-b border-dashed border-paper-edge pb-2">
+                  <span class="font-mono font-semibold text-olive-deep">Key Findings &amp; Reflection Summary</span>
+                  <a
+                    href="YOUR_FULL_MARKDOWN_OR_DOC_LINK"
+                    target="_blank"
+                    rel="noopener"
+                    class="font-mono text-[11px] text-olive-mid underline"
+                  >
+                    Full Document ↗
+                  </a>
+                </div>
+                <ul class="list-disc pl-4 space-y-1.5">
+                  <li><strong class="text-ink-primary">Highlight 1:</strong> Write your first key takeaway or contribution here.</li>
+                  <li><strong class="text-ink-primary">Highlight 2:</strong> Write your second key takeaway here.</li>
+                  <li><strong class="text-ink-primary">Highlight 3:</strong> Write your third key takeaway here.</li>
+                </ul>
+              </div>
+            </div>
+
           </article>
           
           <!-- ========================================================= -->
